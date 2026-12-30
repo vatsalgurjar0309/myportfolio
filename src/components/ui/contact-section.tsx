@@ -12,7 +12,21 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
+import {
+  PARTICLE_AGENT_STATES,
+  ParticleAgent,
+  type ParticleAgentState,
+} from "@/components/ui/particle-agent";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+
+const CONTACT_STATES: ParticleAgentState[] = [
+  "idle",
+  "listening",
+  "thinking",
+  "voice",
+  "reading",
+  "speaking",
+];
 
 const SOCIAL_LINKS = [
   {
@@ -34,6 +48,7 @@ const SOCIAL_LINKS = [
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const [agentState, setAgentState] = useState<ParticleAgentState>("idle");
 
   const handleCopyEmail = async () => {
     try {
@@ -78,8 +93,8 @@ export function ContactSection() {
           &amp; collaborate.
         </motion.h2>
 
-        {/* Two-column editorial grid (right side intentionally left empty for future content) */}
-        <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 md:grid-cols-[1fr_1.15fr] md:gap-16">
+        {/* Two-column editorial grid: content on left, ParticleAgent on right */}
+        <div className="mt-12 grid grid-cols-1 items-center gap-10 md:mt-14 md:grid-cols-[1fr_1.1fr] md:gap-14">
           {/* Left column: Vatsal's details, email, phone, location, socials */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -152,8 +167,42 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          {/* Right column intentionally left empty */}
-          <div aria-hidden="true" className="hidden md:block" />
+          {/* Right column: Interactive Particle Agent */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex h-[360px] w-full flex-col items-center justify-end overflow-hidden rounded-3xl border border-black/15 bg-black p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)] sm:h-[420px] md:h-[470px]"
+          >
+            <ParticleAgent state={agentState} className="absolute inset-0" />
+
+            <div
+              role="radiogroup"
+              aria-label="Particle agent state"
+              className="relative z-10 flex max-w-full flex-wrap justify-center gap-1 rounded-2xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-md"
+            >
+              {PARTICLE_AGENT_STATES.filter((s) =>
+                CONTACT_STATES.includes(s.id)
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={agentState === item.id}
+                  title={item.note}
+                  onClick={() => setAgentState(item.id)}
+                  className={`cursor-pointer rounded-xl px-2.5 py-1 text-[11px] transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
+                    agentState === item.id
+                      ? "bg-white/15 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.2)]"
+                      : "text-white/55 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

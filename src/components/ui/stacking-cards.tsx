@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useRef, type ReactNode } from "react";
+import { Children, useRef, type CSSProperties, type ReactNode } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 
 export type StackingCardsProps = {
@@ -48,7 +48,16 @@ function Card({
     v > 0.001 ? `brightness(${(1 - v).toFixed(3)})` : "none"
   );
   return (
-    <div style={{ top: top + index * peek }} className="sticky motion-reduce:static">
+    <div
+      style={
+        {
+          "--sc-top": `${top}px`,
+          "--sc-peek": `${peek}px`,
+          "--sc-i": index,
+        } as CSSProperties
+      }
+      className="sticky top-[calc(24px+var(--sc-i)*10px)] md:top-[calc(var(--sc-top)+var(--sc-i)*var(--sc-peek))] motion-reduce:static"
+    >
       <motion.div
         style={{ scale, filter: brightness }}
         className="relative origin-top motion-reduce:!transform-none motion-reduce:!filter-none"
@@ -80,7 +89,10 @@ export function StackingCards({
   });
   const cards = Children.toArray(children);
   return (
-    <div ref={track} className={`relative grid gap-[18vh] pb-[10vh] ${className}`}>
+    <div
+      ref={track}
+      className={`relative grid gap-10 pb-8 md:gap-[18vh] md:pb-[10vh] ${className}`}
+    >
       {cards.map((card, i) => (
         <Card
           key={i}

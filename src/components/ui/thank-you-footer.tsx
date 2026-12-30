@@ -54,15 +54,15 @@ export function ThankYouFooter() {
     <footer
       id="contact"
       aria-label="Thank you and contact"
-      className="relative flex min-h-[85vh] w-full flex-col justify-between border-t border-white/10 bg-[#090909] px-6 pt-20 pb-10 text-white md:px-12"
+      className="relative flex min-h-[72svh] w-full flex-col justify-between border-t border-white/10 bg-[#090909] px-5 pt-14 pb-8 text-white md:min-h-[85vh] md:px-12 md:pt-20 md:pb-10"
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between text-xs uppercase tracking-[0.2em] text-white/45">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-white/45 sm:text-xs sm:tracking-[0.2em]">
         <span>{PORTFOLIO_DATA.fullName}</span>
         <span>Open to build & collaborate</span>
       </div>
 
       {/* LiquidText interactive centerpiece */}
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center py-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center py-8 md:py-10">
         <LiquidText
           text="Thank you."
           tone="dark"
@@ -77,10 +77,10 @@ export function ThankYouFooter() {
         </p>
 
         {/* Primary direct contact actions */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
           <a
             href={PORTFOLIO_DATA.emailHref}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#111] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs font-medium text-[#111] transition-transform hover:scale-[1.02] active:scale-[0.98] sm:px-5 sm:text-sm"
           >
             <Mail className="size-4" />
             {PORTFOLIO_DATA.email}
@@ -90,7 +90,7 @@ export function ThankYouFooter() {
             type="button"
             onClick={handleCopyEmail}
             aria-label="Copy email address"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/[0.12]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-medium text-white/85 transition-colors hover:bg-white/[0.12] sm:text-sm"
           >
             {copied ? (
               <>
@@ -105,7 +105,7 @@ export function ThankYouFooter() {
 
           <a
             href={PORTFOLIO_DATA.phoneHref}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/[0.12]"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-medium text-white/85 transition-colors hover:bg-white/[0.12] sm:px-5 sm:text-sm"
           >
             <Phone className="size-4" />
             {PORTFOLIO_DATA.phoneDisplay}
@@ -113,7 +113,7 @@ export function ThankYouFooter() {
         </div>
 
         {/* Social profile links */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:gap-3">
           {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
             <a
               key={label}
@@ -142,7 +142,7 @@ export function ThankYouFooter() {
         <span>
           © {new Date().getFullYear()} {PORTFOLIO_DATA.fullName}.
         </span>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
           <a href="#top" className="transition-colors hover:text-white">
             Home
           </a>

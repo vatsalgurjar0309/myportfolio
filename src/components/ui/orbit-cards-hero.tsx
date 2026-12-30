@@ -139,6 +139,12 @@ const CSS = `
 .oh .br-line{left:1224px;top:814px;width:28px;height:2px;background:#d9d7d2;border-radius:1px}
 .oh .calm{left:1270px;top:810px;font-size:16.2px;line-height:18.5px;color:#8b8a87;letter-spacing:-.01em}
 
+/* mobile overrides (<768px) */
+@media (max-width: 767px){
+  .oh{height:auto!important;overflow-x:hidden;overflow-y:visible}
+  .oh .oh-stage{display:none!important}
+}
+
 /* motion */
 @keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(12px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes oh-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
@@ -241,6 +247,7 @@ const Arrow = ({ d }: { d: string }) => (
     strokeWidth="1.5"
     strokeLinecap="round"
     strokeLinejoin="round"
+    className="size-3 shrink-0"
   >
     <path d={d} />
   </svg>
@@ -393,9 +400,191 @@ export function OrbitHero({
       !imgSrc.toLowerCase().endsWith(".png")
   );
 
+  const MOBILE_ICONS: Record<OrbitPanelContent["iconClass"], string> = {
+    "ic-g": "linear-gradient(150deg,#e2fc94,#acdf40)",
+    "ic-p": "linear-gradient(150deg,#d2c3ff,#9c84f4)",
+    "ic-o": "linear-gradient(150deg,#ffc996,#ff964a)",
+    "ic-b": "linear-gradient(150deg,#b9d4ff,#5e8ff0)",
+    "ic-k": "linear-gradient(150deg,#ffc0d2,#ef6f98)",
+    "ic-t": "linear-gradient(150deg,#a8f0de,#38c4a2)",
+  };
+
   return (
     <section ref={root} className={"oh" + (className ? " " + className : "")}>
       <style>{CSS}</style>
+
+      {/* Mobile-first responsive hero (<768px) */}
+      <div className="block px-4 pt-5 pb-12 text-[#111] md:hidden">
+        {/* Top bar */}
+        <div className="flex items-center justify-between gap-3">
+          <a
+            href="#top"
+            className="text-[21px] font-semibold tracking-[-0.035em]"
+          >
+            {brand}
+            <sup className="ml-0.5 text-[10px] font-medium">°</sup>
+          </a>
+
+          <a
+            href={topCtaHref}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#151515] px-4 text-[13px] font-medium text-white shadow-sm active:scale-[0.98]"
+          >
+            {topCtaLabel}
+            <Arrow d="M3 9L9 3M4 3h5v5" />
+          </a>
+        </div>
+
+        {/* Scrollable / compact nav pills */}
+        <nav
+          aria-label="Primary navigation"
+          className="mt-4 flex items-center justify-between gap-1 rounded-full bg-[#fbfaf7] p-1 shadow-[inset_0_0_0_1px_#ebe9e4,0_1px_2px_rgba(0,0,0,0.03)]"
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setActiveNav(item.label)}
+              className={`flex-1 rounded-full px-1.5 py-1.5 text-center text-[11.5px] font-medium tracking-[-0.01em] transition-colors sm:text-[13px] ${
+                activeNav === item.label
+                  ? "bg-white text-[#111] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_10px_-4px_rgba(0,0,0,0.08)]"
+                  : "text-[#4a4946]"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Editorial Headline */}
+        <div className="mt-8 text-center">
+          <h1
+            className="text-[#121212]"
+            style={{ fontFamily: '"Orbit Newsreader", Newsreader, serif' }}
+          >
+            <span className="block text-[clamp(2.55rem,11.5vw,3.5rem)] leading-[0.95] font-medium tracking-[-0.055em]">
+              {titleLine1}
+            </span>
+            <span className="mt-1 block text-[clamp(2.45rem,11vw,3.35rem)] leading-[0.95] font-normal italic tracking-[-0.05em]">
+              {titleLine2}
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-sm text-[14.5px] leading-[1.45] text-[#7c7b78]">
+            {sub.map((l, i) => (
+              <span key={i}>
+                {i > 0 && " "}
+                {l}
+              </span>
+            ))}
+          </p>
+
+          {/* Primary CTAs */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={primaryCtaHref}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#141414] px-5 text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.5)] active:scale-[0.98]"
+            >
+              {primaryCta}
+              <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" />
+            </a>
+            <a
+              href={secondaryCtaHref}
+              className="inline-flex h-11 items-center justify-center gap-2.5 rounded-full bg-[#fdfcfa] px-5 text-[14px] font-medium text-[#151515] shadow-[inset_0_0_0_1px_#ecebe7,0_6px_18px_-12px_rgba(0,0,0,0.18)] active:scale-[0.98]"
+            >
+              <span className="grid size-5 place-items-center rounded-full bg-[#141414]">
+                <svg viewBox="0 0 8 8" className="ml-0.5 size-2">
+                  <path d="M1 .6v6.8L7 4z" fill="#fff" />
+                </svg>
+              </span>
+              {secondaryCta}
+            </a>
+          </div>
+        </div>
+
+        {/* Portrait with subtle orbit arc */}
+        <div className="relative mx-auto mt-7 flex w-full max-w-[320px] flex-col items-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 top-8 h-48 rounded-full border border-[#1e1e1e]/15"
+          />
+          <img
+            src={imgSrc}
+            alt={`${brand} portrait`}
+            onError={() => setImgSrc(DEFAULT_PORTRAIT)}
+            className={`relative z-10 h-[250px] w-auto object-contain object-bottom ${
+              isCustomPortrait
+                ? "[mask-image:radial-gradient(ellipse_62%_78%_at_50%_52%,#000_58%,transparent_96%)]"
+                : ""
+            }`}
+          />
+        </div>
+
+        {/* Orbit Skill Cards Grid */}
+        <div className="mt-2 grid grid-cols-2 gap-2.5">
+          {orbitCards.map((card) => (
+            <div
+              key={card.title}
+              className="flex items-center gap-2.5 rounded-2xl bg-[#fdfdfc] p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(0,0,0,0.045),0_10px_24px_-16px_rgba(40,35,25,0.22)]"
+            >
+              <span
+                className="grid size-7 shrink-0 place-items-center rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.55)]"
+                style={{ background: MOBILE_ICONS[card.iconClass] }}
+              >
+                <svg viewBox="0 0 12 12" className="size-3.5">
+                  <path
+                    d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z"
+                    fill="#fff"
+                  />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <div className="truncate text-[14px] font-medium tracking-[-0.02em] text-[#191919]">
+                  {card.title}
+                </div>
+                <div className="truncate text-[10.5px] text-[#7d7c79]">
+                  {card.caption}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Signature Twin Cards */}
+        <div className="mt-3 grid grid-cols-2 gap-2.5">
+          <div className="rounded-2xl bg-[#fdfdfc] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(0,0,0,0.04),0_14px_28px_-20px_rgba(40,35,25,0.24)]">
+            <div className="text-[14.5px] leading-[1.2] font-medium tracking-[-0.02em] text-[#151515]">
+              {leftCard.titleLine1}
+              <br />
+              {leftCard.titleLine2}
+            </div>
+            <p className="mt-2 text-[11.5px] leading-[1.35] text-[#8c8b88]">
+              {leftCard.descriptionLine1} {leftCard.descriptionLine2}
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#fdfdfc] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_0_0_1px_rgba(0,0,0,0.04),0_14px_28px_-20px_rgba(40,35,25,0.24)]">
+            <div className="text-[14.5px] leading-[1.2] font-medium tracking-[-0.02em] text-[#151515]">
+              {rightCard.titleLine1}
+              <br />
+              {rightCard.titleLine2}
+            </div>
+            <p className="mt-2 text-[11.5px] leading-[1.35] text-[#8c8b88]">
+              {rightCard.descriptionLine1} {rightCard.descriptionLine2}
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom signature line */}
+        <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#e6e4de] pt-4 text-[12px] leading-snug text-[#8b8a87]">
+          <span>
+            {bottomLeftTextLine1} {bottomLeftTextLine2}
+          </span>
+          <span className="shrink-0 text-right">
+            {bottomRightTextLine1} {bottomRightTextLine2}
+          </span>
+        </div>
+      </div>
+
+      {/* Desktop 3D Orbit Stage (md+) */}
       <div className="oh-stage">
         <a href="#top" className="abs logo in-nav">
           {brand}

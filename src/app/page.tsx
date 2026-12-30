@@ -29,7 +29,7 @@ export default function HomePage() {
       <section
         id="achievements"
         aria-label="Achievements Gallery"
-        className="relative w-full h-screen min-h-[680px] max-h-[1080px]"
+        className="relative h-[100svh] min-h-[620px] max-h-[1080px] w-full md:h-screen md:min-h-[680px]"
       >
         <HeroCarousel
           items={ACHIEVEMENTS_DATA}

@@ -56,7 +56,7 @@ export function ProjectsShowcase({
         @media (prefers-reduced-motion: reduce) { .sc-line { animation: none; } }
       `}</style>
 
-      <div className="flex min-h-[46svh] flex-col items-center justify-center gap-5 pt-20 pb-10">
+      <div className="flex min-h-[34svh] flex-col items-center justify-center gap-4 pt-14 pb-6 md:min-h-[46svh] md:gap-5 md:pt-20 md:pb-10">
         <Rise>
           <p className="text-center text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
             Selected Work
@@ -101,8 +101,8 @@ export function ProjectsShowcase({
               key={p.title}
               className="grid overflow-hidden rounded-2xl border border-border bg-muted text-foreground shadow-[0_20px_50px_-28px_rgba(0,0,0,0.22)] md:h-[64svh] md:grid-cols-[0.95fr_1.35fr]"
             >
-              <div className="flex flex-col justify-between gap-6 p-6 md:p-10">
-                <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <div className="flex flex-col justify-between gap-4 p-5 md:gap-6 md:p-10">
+                <div className="flex items-center justify-between text-xs text-muted-foreground md:text-sm">
                   <span className="font-medium uppercase tracking-[0.12em]">
                     {p.kind}
                   </span>
@@ -110,15 +110,15 @@ export function ProjectsShowcase({
                 </div>
 
                 <div>
-                  <h3 className="text-3xl leading-[1.06] font-medium tracking-tight md:text-4xl lg:text-5xl">
+                  <h3 className="text-2xl leading-[1.08] font-medium tracking-tight sm:text-3xl md:text-4xl lg:text-5xl">
                     {p.title}
                   </h3>
-                  <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground md:text-base">
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground md:mt-4 md:text-base">
                     {p.text}
                   </p>
 
                   {p.tags?.length ? (
-                    <div className="mt-6 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-1.5 md:mt-6 md:gap-2">
                       {p.tags.map((tag) => (
                         <span
                           key={tag}
@@ -159,7 +159,7 @@ export function ProjectsShowcase({
         </StackingCards>
       </Rise>
 
-      <div aria-hidden="true" className="h-[24svh]" />
+      <div aria-hidden="true" className="h-[10svh] md:h-[24svh]" />
     </section>
   );
 }

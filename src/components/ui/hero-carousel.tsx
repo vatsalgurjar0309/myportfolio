@@ -126,13 +126,18 @@ export function HeroCarousel({
     return () => ro.disconnect();
   }, []);
 
+  const isMobile = box.w > 0 && box.w < 640;
   const fullH = clamp(box.h * CARD_H, 96, 360);
   const halfH = fullH / 2;
-  const cardW = fullH * CARD_AR;
+  const rawCardW = fullH * CARD_AR;
+  const cardW = isMobile ? Math.min(rawCardW, Math.max(150, box.w * 0.56)) : rawCardW;
   const gap = Math.max(4, Math.round(cardW * GAP));
   const step = cardW + gap;
-  const pad = Math.max(20, Math.round(box.w * PAD));
-  const label = Math.max(11, Math.round(box.h * LABEL));
+  const pad = Math.max(16, Math.round(box.w * PAD));
+  const label = Math.max(10, Math.round(box.h * LABEL));
+  const titleSize = isMobile
+    ? Math.max(26, Math.min(Math.round(box.h * 0.048), Math.round(box.w * 0.095)))
+    : Math.max(28, Math.round(box.h * TITLE));
 
   const xFor = React.useCallback(
     (i: number) => box.w / 2 - (i * step + cardW / 2),
@@ -335,26 +340,26 @@ export function HeroCarousel({
 
       {/* Top bar */}
       <div
-        className="absolute inset-x-0 flex items-center justify-center drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
+        className="absolute inset-x-0 flex items-center justify-center px-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
         style={{
-          top: Math.max(20, box.h * 0.034),
-          gap: `${Math.max(24, box.w * 0.06)}px`,
+          top: Math.max(18, box.h * 0.032),
+          gap: isMobile ? "14px" : `${Math.max(24, box.w * 0.06)}px`,
         }}
       >
         {onBack ? (
           <button
             type="button"
             onClick={onBack}
-            className="cursor-pointer opacity-90 transition-opacity hover:opacity-100"
-            style={{ fontSize: label * 1.15 }}
+            className="shrink-0 cursor-pointer opacity-90 transition-opacity hover:opacity-100"
+            style={{ fontSize: isMobile ? 12 : label * 1.15 }}
           >
             <span aria-hidden>↖</span> Top
           </button>
         ) : null}
         {brand ? (
           <div
-            className="font-semibold tracking-[0.06em]"
-            style={{ fontSize: label * 1.35 }}
+            className="truncate font-semibold tracking-[0.06em]"
+            style={{ fontSize: isMobile ? 12 : label * 1.35 }}
           >
             {brand}
           </div>
@@ -363,8 +368,8 @@ export function HeroCarousel({
           <button
             type="button"
             onClick={onMenu}
-            className="cursor-pointer opacity-90 transition-opacity hover:opacity-100"
-            style={{ fontSize: label * 1.15 }}
+            className="shrink-0 cursor-pointer opacity-90 transition-opacity hover:opacity-100"
+            style={{ fontSize: isMobile ? 12 : label * 1.15 }}
           >
             Projects <span aria-hidden>↓</span>
           </button>
@@ -375,18 +380,20 @@ export function HeroCarousel({
       <div
         className="pointer-events-none absolute inset-x-0 top-0 flex flex-col justify-start"
         style={{
-          paddingTop: Math.max(72, Math.round(box.h * 0.088)),
+          paddingTop: isMobile
+            ? Math.max(58, Math.round(box.h * 0.075))
+            : Math.max(72, Math.round(box.h * 0.088)),
           paddingLeft: pad,
           paddingRight: pad,
         }}
       >
-        <div className="flex w-full flex-col gap-3 md:flex-row md:items-start md:justify-between">
-          <div className="flex flex-col items-start gap-2.5">
+        <div className="flex w-full flex-col gap-2.5 md:flex-row md:items-start md:justify-between md:gap-3">
+          <div className="flex flex-col items-start gap-2 md:gap-2.5">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.h2
                 key={index}
                 className="font-semibold leading-[0.98] tracking-[-0.03em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.85)]"
-                style={{ fontSize: Math.max(28, Math.round(box.h * TITLE)) }}
+                style={{ fontSize: titleSize }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.18 } }}
@@ -429,12 +436,12 @@ export function HeroCarousel({
           </div>
 
           {active.meta?.length ? (
-            <div className="flex flex-wrap items-center gap-2 md:max-w-[46%] md:justify-end">
+            <div className="flex flex-wrap items-center gap-1.5 md:max-w-[46%] md:justify-end md:gap-2">
               {active.meta.map((fact, i) => (
                 <motion.span
                   key={`${index}-${fact}`}
-                  className="rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono font-medium whitespace-nowrap uppercase tracking-[0.14em] text-white/90 backdrop-blur-sm"
-                  style={{ fontSize: label }}
+                  className="rounded-full border border-white/20 bg-black/50 px-2.5 py-0.5 font-mono font-medium whitespace-nowrap uppercase tracking-[0.12em] text-white/90 backdrop-blur-sm md:px-3 md:py-1 md:tracking-[0.14em]"
+                  style={{ fontSize: isMobile ? 10 : label }}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={
@@ -562,23 +569,26 @@ export function HeroCarousel({
               exit={{ opacity: 0, y: 12, scale: 0.97 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/15 bg-[#101010] p-6 text-white shadow-2xl select-text md:p-8"
+              className="relative max-h-[88vh] w-full max-w-3xl overflow-x-hidden overflow-y-auto rounded-2xl border border-white/15 bg-[#101010] p-5 text-white shadow-2xl select-text md:p-8"
             >
-              <button
-                type="button"
-                aria-label="Close achievement story"
-                onClick={() => setOpenStory(false)}
-                className="sticky top-0 float-right inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
-              >
-                <X className="size-4" />
-              </button>
-
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
-                {active.credit}
-              </p>
-              <h3 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-                {active.title.replace(/\n/g, " ")}
-              </h3>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">
+                    {active.credit}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
+                    {active.title.replace(/\n/g, " ")}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close achievement story"
+                  onClick={() => setOpenStory(false)}
+                  className="sticky top-0 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
 
               {active.meta?.length ? (
                 <div className="mt-4 flex flex-wrap gap-2">

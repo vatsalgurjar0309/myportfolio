@@ -53,11 +53,12 @@ const CSS = `
 :where(.oh .oh-stage, .oh .oh-stage *){box-sizing:border-box;margin:0;padding:0}
 .oh{position:relative;width:100%;height:calc(981px * var(--oh-s,1));overflow:hidden;background:#fbfaf7}
 .oh .oh-stage{position:absolute;left:0;top:0;width:1440px;height:981px;transform:scale(var(--oh-s,1));transform-origin:0 0;font-family:"Orbit Inter",Inter,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400}
-.oh .oh-stage a{color:inherit;text-decoration:none}
+:where(.oh .oh-stage a){color:inherit;text-decoration:none}
 .oh .abs{position:absolute}
 
 /* nav */
-.oh .logo{left:84px;top:30px;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:28px;cursor:pointer}
+.oh .logo{left:84px;top:27px;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:28px;cursor:pointer}
+.oh .logo-mark{width:28px;height:28px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.14)}
 .oh .logo sup{font-size:10px;font-weight:500;vertical-align:top;position:relative;top:-1px;margin-left:1px;line-height:inherit}
 .oh .menu{left:50%;transform:translateX(-50%);top:26px;height:38px;border-radius:19px;background:#fbfaf7;box-shadow:inset 0 0 0 1px #ebe9e4,0 1px 2px rgba(0,0,0,.03);display:flex;align-items:center;gap:4px;padding:0 5px}
 .oh .menu a{height:30px;padding:0 18px;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#1b1b1b;letter-spacing:-.01em;transition:background .25s,box-shadow .25s;white-space:nowrap}
@@ -93,15 +94,17 @@ const CSS = `
 .oh .st{position:absolute;overflow:hidden;transition:opacity .5s}
 .oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
 .oh .pn.glass{background:linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1);box-shadow:inset 0 0 0 1px #fff,inset 0 -14px 24px rgba(0,0,0,.04)}
-.oh .pn.tile{background:#ccc center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
-.oh .pn.drk{background:linear-gradient(90deg,#2c2c2c,#8d8d8d 65%,#d9d9d7)}
+.oh .pn.tile{background:#e8e5dd center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.oh .pn.drk{background:linear-gradient(105deg,#1d1d1d,#323232 62%,#4b4b4b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.oh .pn.drk b{color:#fff}
+.oh .pn.drk small{color:#c9c8c3}
 .oh .pn .ct{position:absolute;inset:0;transition:opacity .35s}
 .oh .bk .pn .ct{opacity:0}
 .oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:#ebebe9!important;box-shadow:none}
-.oh .pn i{position:absolute;left:20px;top:50%;width:27px;height:27px;margin-top:-13.5px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.oh .pn i{position:absolute;left:18px;top:50%;width:27px;height:27px;margin-top:-13.5px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .oh .pn i svg{width:13px;height:13px}
-.oh .pn b{position:absolute;left:58px;font-size:19.5px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
-.oh .pn small{position:absolute;left:58px;font-size:10.4px;color:#7d7c79;letter-spacing:-.005em;white-space:nowrap}
+.oh .pn b{position:absolute;left:54px;font-size:18px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px;white-space:nowrap}
+.oh .pn small{position:absolute;left:54px;font-size:10.2px;color:#7d7c79;letter-spacing:-.005em;white-space:nowrap}
 .oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
 .oh .lines{left:0;top:0;width:1440px;height:981px;pointer-events:none;overflow:visible}
 .oh .lines path{fill:none;stroke:#cfcdc8;stroke-width:1.1}
@@ -205,17 +208,17 @@ function buildPanels(cards: OrbitPanelContent[]): Panel[] {
     [-18.1, 33.5, -34.3, 84.2, "card", [c0.iconClass, c0.title, c0.caption, "h"]],
     [-4.9, 29.2, 102, 74.5, "card", [c1.iconClass, c1.title, c1.caption]],
     [47.3, 38.9, 43.6, 74.1, "card", [c2.iconClass, c2.title, c2.caption]],
-    [-41.5, 29.6, 86.4, 89.7, "tile", "m"],
-    [44.3, 29, 157.6, 75.6, "tile", "n"],
-    [-103.8, 24, -30, 92, "card", [c3.iconClass, c3.title, c3.caption]],
-    [112.6, 20.8, -22, 90, "drk"],
-    [-105.2, 21, 90.9, 73, "tile", "h"],
-    [-127.3, 16, 72.5, 78, "glass"],
-    [115.5, 25, 120, 70, "card", [c4.iconClass, c4.title, c4.caption]],
-    [150, 22, -30, 92, "card", [c5.iconClass, c5.title, c5.caption]],
-    [178, 26, 70, 84, "tile", "m"],
-    [-150, 22, -25, 100, "glass"],
-    [-175, 18, 150, 50, "glass"],
+    [-41.5, 29.6, 86.4, 89.7, "tile", ["m", "ic-o", "4× Podiums", "Hackathons & wins."]],
+    [44.3, 29, 157.6, 75.6, "tile", ["h", "ic-b", "6+ Projects", "Civic, AI & SaaS."]],
+    [-103.8, 26, -30, 88, "card", [c3.iconClass, c3.title, c3.caption]],
+    [112.6, 26, -22, 86, "drk", ["ic-g", "0 → 1 Craft", "Idea to deploy."]],
+    [-105.2, 26, 90.9, 73, "tile", ["h", "ic-t", "Indore, IN", "Builder & writer."]],
+    [-132, 25, 72.5, 76, "card", ["ic-p", "Next.js 15", "React & TS."]],
+    [115.5, 26, 120, 72, "card", [c4.iconClass, c4.title, c4.caption]],
+    [150, 26, -30, 88, "card", [c5.iconClass, c5.title, c5.caption]],
+    [178, 27, 70, 82, "tile", ["m", "ic-k", "Product UI", "Tactile systems."]],
+    [-155, 25, -25, 84, "card", ["ic-b", "Open Code", "Scalable apps."]],
+    [-178, 24, 150, 68, "card", ["ic-o", "Fast Ship", "Ready to scale."]],
   ];
 }
 
@@ -227,14 +230,28 @@ function inner(k: string, x: Panel[5], W: string, H: number) {
     return (
       `<div class="pn glass" style="width:${W}px;height:${H}px;${hz}">` +
       `<div class="ct"><i class="${x[0] ?? "ic-g"}">${CHAT}</i>` +
-      `<b style="top:${H / 2 - 21}px">${x[1] ?? ""}</b>` +
+      `<b style="top:${H / 2 - 20}px">${x[1] ?? ""}</b>` +
       `<small style="top:${H / 2 + 4}px">${x[2] ?? ""}</small></div></div>`
     );
   }
-  if (k === "tile" && typeof x === "string") {
-    const bg = IMG[x as keyof typeof IMG] ?? IMG.m;
-    const pos = x === "n" ? "70% 100%" : "50% 40%";
-    return `<div class="pn tile" style="width:${W}px;height:${H}px;background-image:url(${bg});background-position:${pos}"></div>`;
+  if (k === "tile" && Array.isArray(x)) {
+    const tileKey = (x[0] ?? "m") as keyof typeof IMG;
+    const bg = IMG[tileKey] ?? IMG.m;
+    const pos = tileKey === "n" ? "70% 100%" : "50% 40%";
+    return (
+      `<div class="pn tile" style="width:${W}px;height:${H}px;background-image:linear-gradient(90deg,rgba(251,250,247,.94) 42%,rgba(251,250,247,.68)),url(${bg});background-position:${pos}">` +
+      `<div class="ct"><i class="${x[1] ?? "ic-o"}">${CHAT}</i>` +
+      `<b style="top:${H / 2 - 20}px">${x[2] ?? ""}</b>` +
+      `<small style="top:${H / 2 + 4}px">${x[3] ?? ""}</small></div></div>`
+    );
+  }
+  if (k === "drk" && Array.isArray(x)) {
+    return (
+      `<div class="pn drk" style="width:${W}px;height:${H}px">` +
+      `<div class="ct"><i class="${x[0] ?? "ic-g"}">${CHAT}</i>` +
+      `<b style="top:${H / 2 - 20}px">${x[1] ?? ""}</b>` +
+      `<small style="top:${H / 2 + 4}px">${x[2] ?? ""}</small></div></div>`
+    );
   }
   return `<div class="pn ${k}" style="width:${W}px;height:${H}px"></div>`;
 }
@@ -419,10 +436,17 @@ export function OrbitHero({
         <div className="flex items-center justify-between gap-3">
           <a
             href="#top"
-            className="text-[21px] font-semibold tracking-[-0.035em]"
+            className="flex items-center gap-2 text-[21px] font-semibold tracking-[-0.035em]"
           >
-            {brand}
-            <sup className="ml-0.5 text-[10px] font-medium">°</sup>
+            <img
+              src="/images/vatsal-logo.png"
+              alt="Vatsal logo"
+              className="size-7 shrink-0 rounded-full object-cover shadow-sm"
+            />
+            <span>
+              {brand}
+              <sup className="ml-0.5 text-[10px] font-medium">°</sup>
+            </span>
           </a>
 
           <a
@@ -587,8 +611,15 @@ export function OrbitHero({
       {/* Desktop 3D Orbit Stage (md+) */}
       <div className="oh-stage">
         <a href="#top" className="abs logo in-nav">
-          {brand}
-          <sup>°</sup>
+          <img
+            src="/images/vatsal-logo.png"
+            alt="Vatsal logo"
+            className="logo-mark"
+          />
+          <span>
+            {brand}
+            <sup>°</sup>
+          </span>
         </a>
 
         <nav className="abs menu in-nav" aria-label="Primary navigation">

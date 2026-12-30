@@ -1,7 +1,16 @@
 "use client";
 
+import { Cloud, Compass, Cpu, PenTool } from "lucide-react";
 import { ProximityText } from "@/components/ui/proximity-text";
 import type { AboutItem } from "@/data/portfolio";
+
+const PILLAR_ICONS = [PenTool, Cpu, Cloud, Compass];
+const PILLAR_ACCENTS = [
+  "#c4b5fd",
+  "#93c5fd",
+  "#86efac",
+  "#fcd34d",
+];
 
 export interface AboutSectionProps {
   eyebrow?: string;
@@ -40,27 +49,44 @@ export function AboutSection({
           </p>
         </div>
 
-        {/* Deep-dive pillars for visitors who want to know Vatsal in depth */}
-        <div className="mt-12 grid w-full grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
-          {pillars.map((item) => (
-            <div
-              key={item.index}
-              className="flex flex-col justify-between gap-5 bg-[#0d0d0d] p-5 transition-colors duration-300 hover:bg-[#131313] md:gap-6 md:p-7"
-            >
-              <div className="flex items-center justify-between text-xs font-mono tracking-[0.16em] text-white/45">
-                <span>{item.index}</span>
-                <span>{item.tag}</span>
+        {/* Refined compact pillar cards */}
+        <div className="mt-12 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 md:mt-20 md:gap-4 lg:grid-cols-4">
+          {pillars.map((item, idx) => {
+            const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+            const accent = PILLAR_ACCENTS[idx % PILLAR_ACCENTS.length];
+
+            return (
+              <div
+                key={item.index}
+                className="group relative flex flex-col justify-between gap-7 overflow-hidden rounded-2xl border border-white/10 bg-[#101012] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#141417]"
+              >
+                {/* Crisp 1px top accent line */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[2px] opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{ backgroundColor: accent }}
+                />
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04]">
+                    <Icon className="size-4" style={{ color: accent }} />
+                  </span>
+                  <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+                    {item.index} &middot; {item.tag}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-medium tracking-tight text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-white/65">
-                  {item.description}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

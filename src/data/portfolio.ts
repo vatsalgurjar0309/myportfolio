@@ -312,30 +312,30 @@ export const ABOUT_DATA = {
     {
       index: "01",
       tag: "Design & Story",
-      title: "UI/UX & Content Writing",
+      title: "UI/UX & Writing",
       description:
-        "Interfaces fall flat when the words don’t land. I pair visual hierarchy and prototyping with sharp, human writing so every screen speaks clearly.",
+        "Clean, human-first interfaces paired with clear product copy.",
     },
     {
       index: "02",
       tag: "Full-Stack & AI",
-      title: "Web Dev & AI / ML",
+      title: "Web & AI / ML",
       description:
-        "From React, Next.js, and TypeScript frontends to machine learning workflows and intelligent APIs, I turn ambitious concepts into fast software.",
+        "Fast Next.js apps backed by practical machine learning.",
     },
     {
       index: "03",
       tag: "Infrastructure",
-      title: "DevOps & Reliability",
+      title: "DevOps & Cloud",
       description:
-        "A great product has to hold up in production. I automate builds, containers, and cloud deployments so shipping feels calm and predictable.",
+        "Automated CI/CD, containers, and calm production deploys.",
     },
     {
       index: "04",
       tag: "Perspective",
-      title: "Craft Over Noise",
+      title: "Craft & Clarity",
       description:
-        "Based in Indore, India and collaborating anywhere — focused on thoughtful details, continuous learning, and work that leaves a lasting impression.",
+        "Based in Indore — obsessing over details that leave a mark.",
     },
   ] as AboutItem[],
 };

@@ -12,6 +12,13 @@ export interface OrbitPanelContent {
   caption: string;
 }
 
+export interface ProjectTheme {
+  /** Solid matte background color for the left card panel */
+  solidBg: string;
+  /** Solid accent color for the top pill badge */
+  badgeBg: string;
+}
+
 export interface ProjectItem {
   title: string;
   kind: string;
@@ -20,6 +27,7 @@ export interface ProjectItem {
   src: string;
   tags?: string[];
   href?: string;
+  theme?: ProjectTheme;
 }
 
 export interface AboutItem {
@@ -229,6 +237,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     text: "Bilingual (English & Hindi) legal aid platform serving Madhya Pradesh—connecting communities with free, confidential assistance for land rights, agricultural disputes, and civil matters.",
     src: "/projects/nyaysetu-foundation.png",
     tags: ["UI/UX", "Bilingual EN/HI", "Legal Aid NGO"],
+    theme: {
+      solidBg: "#1b242c",
+      badgeBg: "#d64522",
+    },
   },
   {
     title: "Sam's Gym",
@@ -237,6 +249,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     text: "End-to-end gym operations dashboard featuring live member tracking, expiry alerts, payment & transaction logs, membership plans, reminders, and QR-linked diet plans.",
     src: "/projects/sams-gym.png",
     tags: ["Dashboard", "Full-Stack", "QR & Diet Plans"],
+    theme: {
+      solidBg: "#182420",
+      badgeBg: "#16803d",
+    },
   },
   {
     title: "NXTCharge",
@@ -245,6 +261,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     text: "Community-powered neighborhood EV charging network linking drivers with public stations and verified private hosts—with QR/OTP verification, dispute safeguards, and solar-aware insights.",
     src: "/projects/nxt-charge.png",
     tags: ["Product Design", "Full-Stack", "EV & Solar"],
+    theme: {
+      solidBg: "#1e1f22",
+      badgeBg: "#d94e24",
+    },
   },
   {
     title: "Credit Risk Modelling System",
@@ -253,6 +273,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     text: "Loan approval & credit risk engine trained on 41,188 applications across 60 features (85.4% Random Forest accuracy vs. XGBoost & Logistic Regression) with real-time confidence scoring.",
     src: "/projects/credit-risk-modelling.png",
     tags: ["Python", "Scikit-learn", "XGBoost", "Streamlit"],
+    theme: {
+      solidBg: "#192130",
+      badgeBg: "#2563eb",
+    },
   },
   {
     title: "Indore Smart City Portal",
@@ -261,6 +285,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     text: "Citizen-first portal concept for reporting local civic issues in Indore, pairing streamlined issue submission with a municipal tracking dashboard.",
     src: "/projects/indore-smart-city.png",
     tags: ["UI/UX", "Civic Tech", "Web App"],
+    theme: {
+      solidBg: "#231d1a",
+      badgeBg: "#c94a1f",
+    },
   },
   {
     title: "Wedding Manager",
@@ -269,6 +297,10 @@ export const PROJECTS_DATA: ProjectItem[] = [
     text: "Editorial showcase website crafted for wedding planners and event management studios—featuring refined serif typography, service storytelling, and bespoke inquiry flows.",
     src: "/projects/wedding-manager.png",
     tags: ["UI/UX", "Editorial Web", "Brand Showcase"],
+    theme: {
+      solidBg: "#211c19",
+      badgeBg: "#9a6f3b",
+    },
   },
 ];
 

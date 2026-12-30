@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Cloud, Compass, Cpu, PenTool } from "lucide-react";
 import { ProximityText } from "@/components/ui/proximity-text";
 import type { AboutItem } from "@/data/portfolio";
@@ -30,12 +31,24 @@ export function AboutSection({
       className="relative w-full bg-[#090909] px-5 py-16 text-[#f4f3ef] md:px-12 md:py-36"
     >
       <div className="mx-auto flex max-w-6xl flex-col items-center">
-        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/65 md:mb-10">
+        <motion.span
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/65 md:mb-10"
+        >
           {eyebrow}
-        </span>
+        </motion.span>
 
         {/* Interactive variable-weight typography centerpiece */}
-        <div className="w-full max-w-5xl py-3 text-center md:py-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-5xl py-3 text-center md:py-6"
+        >
           <ProximityText
             text={statement}
             minWeight={330}
@@ -47,7 +60,7 @@ export function AboutSection({
             <span className="md:hidden">Touch &amp; drag across the words above</span>
             <span className="hidden md:inline">Move your cursor across the words above</span>
           </p>
-        </div>
+        </motion.div>
 
         {/* Refined compact pillar cards */}
         <div className="mt-12 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 md:mt-20 md:gap-4 lg:grid-cols-4">
@@ -56,8 +69,16 @@ export function AboutSection({
             const accent = PILLAR_ACCENTS[idx % PILLAR_ACCENTS.length];
 
             return (
-              <div
+              <motion.div
                 key={item.index}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="group relative flex flex-col justify-between gap-7 overflow-hidden rounded-2xl border border-white/10 bg-[#101012] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-[#141417]"
               >
                 {/* Crisp 1px top accent line */}
@@ -84,7 +105,7 @@ export function AboutSection({
                     {item.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

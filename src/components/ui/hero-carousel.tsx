@@ -75,8 +75,8 @@ const LABEL = 0.015;
 const PAD = 0.028;
 const RAIL = 0.2;
 
-const WHEEL_THRESHOLD = 60;
-const WHEEL_COOLDOWN = 420;
+const WHEEL_THRESHOLD = 180;
+const WHEEL_COOLDOWN = 950;
 
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -148,10 +148,10 @@ export function HeroCarousel({
 
   const swing = reduced
     ? { duration: 0 }
-    : { duration: 0.7, ease: "easeOut" as const };
+    : { duration: 1.05, ease: "easeOut" as const };
   const spring = reduced
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 260, damping: 34, mass: 0.9 };
+    : { type: "spring" as const, stiffness: 120, damping: 24, mass: 1.1 };
 
   React.useEffect(() => {
     if (dragging) return;
@@ -169,15 +169,19 @@ export function HeroCarousel({
     const onWheel = (e: WheelEvent) => {
       const delta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const now = e.timeStamp;
       const stuck =
         (delta > 0 && index === last) || (delta < 0 && index === 0);
       if (stuck) {
         acc = 0;
+        if (now < until) e.preventDefault();
         return;
       }
       e.preventDefault();
-      const now = e.timeStamp;
-      if (now < until) return;
+      if (now < until) {
+        acc = 0;
+        return;
+      }
       acc += delta;
       if (Math.abs(acc) < WHEEL_THRESHOLD) return;
       go(index + Math.sign(acc));
@@ -408,8 +412,8 @@ export function HeroCarousel({
                         reduced
                           ? { duration: 0 }
                           : {
-                              duration: 0.62,
-                              delay: i * 0.07,
+                              duration: 0.85,
+                              delay: i * 0.08,
                               ease: [0.22, 1, 0.36, 1],
                             }
                       }

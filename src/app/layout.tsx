@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import "./fonts.css";
 import "./globals.css";
 
@@ -17,6 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-background text-foreground antialiased">
+        <SmoothScroll />
         {children}
       </body>
     </html>

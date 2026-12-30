@@ -4,6 +4,7 @@ import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { HeroCarousel } from "@/components/ui/hero-carousel";
 import { ProjectsShowcase } from "@/components/ui/projects-showcase";
 import { AboutSection } from "@/components/ui/about-section";
+import { ContactSection } from "@/components/ui/contact-section";
 import { ThankYouFooter } from "@/components/ui/thank-you-footer";
 import {
   ABOUT_DATA,
@@ -50,7 +51,10 @@ export default function HomePage() {
         pillars={ABOUT_DATA.pillars}
       />
 
-      {/* Section 5: Thank You Finale (Interactive WebGL2 Liquid Text + Footer) */}
+      {/* Section 5: Contact */}
+      <ContactSection />
+
+      {/* Section 6: Thank You Finale (Interactive WebGL2 Liquid Text + Footer) */}
       <ThankYouFooter />
     </main>
   );

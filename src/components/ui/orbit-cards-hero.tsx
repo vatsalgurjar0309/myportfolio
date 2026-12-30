@@ -50,10 +50,10 @@ const TRUST_AVATARS = AVATAR_COLORS.map(([bg, fg, init]) =>
 );
 
 const CSS = `
-:where(.oh *){box-sizing:border-box;margin:0;padding:0}
+:where(.oh .oh-stage, .oh .oh-stage *){box-sizing:border-box;margin:0;padding:0}
 .oh{position:relative;width:100%;height:calc(981px * var(--oh-s,1));overflow:hidden;background:#fbfaf7}
 .oh .oh-stage{position:absolute;left:0;top:0;width:1440px;height:981px;transform:scale(var(--oh-s,1));transform-origin:0 0;font-family:"Orbit Inter",Inter,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400}
-.oh a{color:inherit;text-decoration:none}
+.oh .oh-stage a{color:inherit;text-decoration:none}
 .oh .abs{position:absolute}
 
 /* nav */
